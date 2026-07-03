@@ -10,7 +10,7 @@
     "version": {
         "Major": 2,
         "Minor": 0,
-        "Patch": 4
+        "Patch": 5
     },
     "instanceNameFormat": "BMC AMI DevX Data Studio",
     "groups": [
@@ -59,7 +59,6 @@
             "displayName": "Halt pipeline",
             "isExpanded": false
         }
-
     ],
     "inputs": [
         {
@@ -93,14 +92,14 @@
             "label": "Results Repository Name",
             "defaultValue": "",
             "required": false,
-			"groupName": "specification",
+            "groupName": "specification",
             "helpMarkDown": "The repository where Compare Pro execution results will be stored. Only applicable to comparePro specifications.\n\n Optional? Yes, defaults to the specification repository if not specified.\n\nCan be defined in execution Context? No"
         },
         {
             "name": "executionOptions",
             "type": "pickList",
             "label": "Execution Type",
-			"options": {
+            "options": {
                 "singleExecution": "Single Specification Execution",
                 "multipleLine": "Multi Specification Execution"
             },
@@ -122,7 +121,7 @@
             "name": "specificationType",
             "type": "pickList",
             "label": "Specification Type",
-			"options": {
+            "options": {
                 "Compare": "Compare Pro",
                 "Convert": "Converter Pro",
                 "ExSuite": "Execution Suite",
@@ -143,8 +142,7 @@
             "groupName": "specification",
             "visibleRule": "executionOptions == multipleLine",
             "helpMarkDown": "The name of the specification that is to be executed. Required if single specification execution is selected.Optional? No, mandatory if single specification execution is selected."
-        }
-         ,
+        },
         {
             "name": "exitOnFailure",
             "type": "boolean",
@@ -154,7 +152,6 @@
             "groupName": "specification",
             "visibleRule": "executionOptions == multipleLine",
             "helpMarkDown": "Flag to denote if it is preferred to stop the continued execution of specifications after a execution failure, in case of multi-specification execution.Optional? Yes, defaulted to true if not defined"
-           
         },
         {
             "name": "executionContext",
@@ -182,7 +179,6 @@
             "groupName": "ces",
             "required": false,
             "helpMarkDown": "Flag to denote if it is preferred to stop the continued execution of specifications after a execution failure, in case of multi-specification execution.Optional? Yes, defaulted to true if not defined"
-           
         },
         {
             "name": "cesUri",
@@ -191,7 +187,7 @@
             "defaultValue": "",
             "groupName": "ces",
             "visibleRule": "defineCes == true",
-		    "required": true,
+            "required": true,
             "helpMarkDown": "This field specifies the host connection to use to submit a measurement.Host connections can be configured in the Common Configuration Extension."
         },
         {
@@ -203,7 +199,6 @@
             "required": false,
             "visibleRule": "defineCes == true",
             "helpMarkDown": "Flag to denote if cloud CES should be used. \n\nOptional? No"
-           
         },
         {
             "name": "customerNumber",
@@ -222,8 +217,7 @@
             "visibleRule": "useCloudCes == true",
             "required": false,
             "helpMarkDown": "The Site ID, in case the cloud CES is chosen to be used. Please contact BMC customer support if you need help with this information.\n\nOptional? Required for cloud CES."
-        }
-        ,
+        },
         {
             "name": "defineCommManager",
             "type": "boolean",
@@ -232,7 +226,6 @@
             "required": false,
             "groupName": "commManager",
             "helpMarkDown": "Flag to denote if it is preferred to stop the continued execution of specifications after a execution failure, in case of multi-specification execution.Optional? Yes, defaulted to true if not defined"
-           
         },
         {
             "name": "host",
@@ -243,9 +236,8 @@
             "visibleRule": "defineCommManager == true",
             "groupName": "commManager",
             "helpMarkDown": "The host name or ip of the machine where the communication manager is running. The File-AID Ex repository containing the specifications that needs to be executed should be configured on this communication manager.\n\nOptional? No\n\nCan be defined in execution Context? Yes"
-           
-        }
-        ,{
+        },
+        {
             "name": "port",
             "type": "string",
             "label": "Port",
@@ -254,9 +246,7 @@
             "required": false,
             "groupName": "commManager",
             "helpMarkDown": "The port on which the communication manager is running. on the specified host.\n\nOptional? No\n\nCan be defined in execution Context? Yes"
-           
         },
-
         {
             "name": "defineExecServer",
             "type": "boolean",
@@ -265,7 +255,6 @@
             "required": false,
             "groupName": "executionServer",
             "helpMarkDown": "Flag to denote if it is preferred to stop the continued execution of specifications after a execution failure, in case of multi-specification execution.Optional? Yes, defaulted to true if not defined"
-           
         },
         {
             "name": "execServerHost",
@@ -276,7 +265,6 @@
             "required": false,
             "groupName": "executionServer",
             "helpMarkDown": "The host name or ip of the machine which the execution server where the EX specifications should be executed, is installed.\n\nOptional? Required for executing EX specifications.\n\nCan be defined in execution Context? Yes"
-           
         },
         {
             "name": "execServerPort",
@@ -287,9 +275,7 @@
             "required": false,
             "groupName": "executionServer",
             "helpMarkDown": "The host name or ip of the machine which the execution server where the EX specifications should be executed, is installed.\n\nOptional? Required for executing EX specifications.\n\nCan be defined in execution Context? Yes"
-           
         },
-        
         {
             "name": "defineExecHost",
             "type": "boolean",
@@ -298,7 +284,6 @@
             "required": false,
             "groupName": "executionHost",
             "helpMarkDown": "The execution host and port where RDX specifications should be executed.\n\nOptional? Required for executing RDX specifications.\n\nCan be defined in execution Context? Yes"
-           
         },
         {
             "name": "execConnectionId",
@@ -307,7 +292,7 @@
             "visibleRule": "defineExecHost == true",
             "defaultValue": "",
             "groupName": "executionHost",
-		    "required": true,
+            "required": true,
             "helpMarkDown": "This field specifies the host connection to use to submit a measurement.Host connections can be configured in the Common Configuration Extension."
         },
         {
@@ -319,7 +304,6 @@
             "required": false,
             "groupName": "executionHost",
             "helpMarkDown": "The execution host and port where RDX specifications should be executed.\n\nOptional? Required for executing RDX specifications.\n\nCan be defined in execution Context? Yes"
-           
         },
         {
             "name": "exexHostCredentials",
@@ -330,7 +314,6 @@
             "required": false,
             "groupName": "executionHost",
             "helpMarkDown": "The credentials name from Azure Key Vault for the selected execution host.\n\nOptional? Required for executing RDX specifications.\n\n Can be defined in execution Context? No."
-           
         },
         {
             "name": "defineJobCardPref",
@@ -340,7 +323,6 @@
             "required": false,
             "groupName": "jobCardPreferences",
             "helpMarkDown": ""
-            
         },
         {
             "name": "jobCardLine1",
@@ -351,7 +333,6 @@
             "visibleRule": "defineJobCardPref == true",
             "groupName": "jobCardPreferences",
             "helpMarkDown": "The JCL Jobcard's line 1, applicable only to RDX execution.\n\n Optional? Yes\n\n Can be defined in execution Context? Yes"
-           
         },
         {
             "name": "jobCardLine2",
@@ -362,7 +343,6 @@
             "visibleRule": "defineJobCardPref == true",
             "groupName": "jobCardPreferences",
             "helpMarkDown": "The JCL Jobcard's line 2, applicable only to RDX execution.\n\n Optional? Yes\n\n Can be defined in execution Context? Yes"
-           
         },
         {
             "name": "jobCardLine3",
@@ -373,7 +353,6 @@
             "required": false,
             "groupName": "jobCardPreferences",
             "helpMarkDown": "The JCL Jobcard's line 3, applicable only to RDX execution.\n\n Optional? Yes\n\n Can be defined in execution Context? Yes"
-           
         },
         {
             "name": "jobCardLine4",
@@ -384,7 +363,6 @@
             "required": false,
             "groupName": "jobCardPreferences",
             "helpMarkDown": "The JCL Jobcard's line 4, applicable only to RDX execution.\n\n Optional? Yes\n\n Can be defined in execution Context? Yes"
-           
         },
         {
             "name": "jobCardLine5",
@@ -395,7 +373,6 @@
             "required": false,
             "groupName": "jobCardPreferences",
             "helpMarkDown": "The JCL Jobcard's line 5, applicable only to RDX execution.\n\n Optional? Yes\n\n Can be defined in execution Context? Yes"
-           
         },
         {
             "name": "dataSetNamingPref",
@@ -405,7 +382,6 @@
             "required": false,
             "groupName": "dataSetNamingPreferences",
             "helpMarkDown": ""
-            
         },
         {
             "name": "dataSetHighQualifier",
@@ -416,7 +392,6 @@
             "required": false,
             "groupName": "dataSetNamingPreferences",
             "helpMarkDown": "The dataset high level qualifier to be used. Applicable only for RDX execution.\n\n Optional?Yes \n\n Can be defined in execution Context? Yes"
-            
         },
         {
             "name": "tempDatasetPrefix",
@@ -427,7 +402,6 @@
             "required": false,
             "groupName": "dataSetNamingPreferences",
             "helpMarkDown": "The prefix to be used for temporary datasets. Applicable only for RDX execution.\n\nOptional? Yes \n\nCan be defined in execution Context? Yes"
-            
         },
         {
             "name": "tempDatasetSuffix",
@@ -438,7 +412,6 @@
             "required": false,
             "groupName": "dataSetNamingPreferences",
             "helpMarkDown": "The suffix to be used for temporary datasets. Applicable only for RDX execution.\n\n Optional? Yes\n\n Can be defined in execution Context? Yes"
-            
         },
         {
             "name": "dataPrivacyOverride",
@@ -448,7 +421,6 @@
             "required": false,
             "groupName": "dataPrivacyOverride",
             "helpMarkDown": ""
-            
         },
         {
             "name": "fADEbUG",
@@ -459,7 +431,6 @@
             "required": false,
             "groupName": "dataPrivacyOverride",
             "helpMarkDown": "The data privacy override FADEBUG, that defines the logging information for the File-AID Rules Engine. Only applicable for RDX Extract executions.\n\n Optional? Yes \n\n Can be defined in execution Context? Yes"
-            
         },
         {
             "name": "fAEXpATH",
@@ -470,7 +441,6 @@
             "required": false,
             "groupName": "dataPrivacyOverride",
             "helpMarkDown": "The data privacy override FAEXPATH, that defines the path for File-AID Rules Engine location. Only applicable for RDX Extract executions. \n\n Optional? Yes \n\n Can be defined in execution Context? Yes ."
-            
         },
         {
             "name": "fAIPaDDR",
@@ -481,7 +451,6 @@
             "required": false,
             "groupName": "dataPrivacyOverride",
             "helpMarkDown": "The data privacy override FAIPADDR, that provides the File-AID Services IP address and execution port.\n\n Optional? Yes\n\n Can be defined in execution Context? Yes"
-            
         },
         {
             "name": "fAJoPTS",
@@ -492,7 +461,6 @@
             "required": false,
             "groupName": "dataPrivacyOverride",
             "helpMarkDown": "The data privacy override FAJOPTS, that defines the Java options for the File-AID Rules Engine. \n\n Optional? Yes \n\n Can be defined in execution Context? Yes"
-            
         },
         {
             "name": "fAJpATH",
@@ -503,7 +471,6 @@
             "required": false,
             "groupName": "dataPrivacyOverride",
             "helpMarkDown": "The data privacy override FAJAPTH, that defines the z/OS UNIX path for the Java Virtual Machine. \n\n Optional? Yes \n\n Can be defined in execution Context? Yes"
-            
         },
         {
             "name": "haltPipeline",
@@ -513,23 +480,22 @@
             "required": false,
             "groupName": "haltPipeline",
             "helpMarkDown": ""
-            
         }
     ],
-	 "dataSourceBindings": [
+    "dataSourceBindings": [
         {
             "endpointId": "tfs:ems",
             "target": "cesUri",
             "endpointUrl": "{{endpoint.url}}/_apis/ExtensionManagement/InstalledExtensions/BMC/common-config-extension/Data/Scopes/Default/Current/Collections/%24settings/Documents/hostconnection",
             "resultSelector": "jsonpath:$.value[*]",
-			"resultTemplate": "{\"Value\":\"{{{ces_url}}}\",\"DisplayValue\":\"{{{ces_url}}}\"}"
+            "resultTemplate": "{\"Value\":\"{{{ces_url}}}\",\"DisplayValue\":\"{{{ces_url}}}\"}"
         },
         {
             "endpointId": "tfs:ems",
             "target": "execConnectionId",
             "endpointUrl": "{{endpoint.url}}/_apis/ExtensionManagement/InstalledExtensions/BMC/common-config-extension/Data/Scopes/Default/Current/Collections/%24settings/Documents/hostconnection",
             "resultSelector": "jsonpath:$.value[*]",
-			"resultTemplate": "{\"Value\":\"{{{host}}}#{{{protocol}}}#{{{code_page}}}\",\"DisplayValue\":\"{{{description}}}\"}"
+            "resultTemplate": "{\"Value\":\"{{{host}}}#{{{protocol}}}#{{{code_page}}}\",\"DisplayValue\":\"{{{description}}}\"}"
         },
         {
             "endpointId": "tfs:ems",
@@ -542,7 +508,8 @@
             "target": "linuxTopazWorkbenchCliHome",
             "endpointUrl": "{{endpoint.url}}/_apis/ExtensionManagement/InstalledExtensions/BMC/common-config-extension/Data/Scopes/Default/Current/Collections/$settings/Documents/linux_CLI",
             "resultSelector": "jsonpath:$.value"
-        }],	
+        }
+    ],
     "execution": {
         "Node10": {
             "target": "index.js"
